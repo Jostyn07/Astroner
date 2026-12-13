@@ -1,0 +1,333 @@
+﻿<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ASTRO / Archivo de expedición</title>
+    <link rel="stylesheet" href="astro.css" />
+    <link rel="manifest" href="astro.webmanifest" />
+    <meta name="theme-color" content="#0b1425" />
+    <link rel="icon" href="icon.svg" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="logo"><b>✦</b></div>
+          <div>
+            <strong>ASTRO<span style="color: var(--mint)">/</span></strong
+            ><small>Archivo de expedición</small>
+          </div>
+        </div>
+        <div class="navlabel">NAVEGACIÓN</div>
+        <button class="nav active" data-view="home">
+          <span>◈</span>Centro de mando</button
+        ><button class="nav" data-view="worlds">
+          <span>◎</span>Sistema solar</button
+        ><button class="nav" data-view="materials">
+          <span>⬡</span>Materiales</button
+        ><button class="nav" data-view="craft"><span>▦</span>Fabricación</button
+        ><button class="nav" data-view="energy"><span>ϟ</span>Energía</button
+        ><button class="nav" data-view="planner">
+          <span>☷</span>Planificador <b id="cartCount"></b>
+        </button>
+        <button class="nav" data-view="guide">
+          <span>✧</span>Guía de campo</button
+        ><button class="nav" data-view="games"><span>◉</span>Partidas</button
+        ><button class="nav" data-view="tools">
+          <span>±</span>Calculadoras</button
+        ><button class="nav" data-view="factory"><span>⌘</span>Industria</button
+        ><button class="nav" data-view="travel">
+          <span>✈</span>Expediciones
+        </button>
+        <div class="sidebottom">
+          <span class="live"></span> ARCHIVO LOCAL<br />ASTRONEER · GUÍA FAN<br /><span
+            style="font: 10px monospace"
+            >EDICIÓN 02 / ES</span
+          >
+        </div>
+      </aside>
+      <main class="main">
+        <header class="top">
+          <div class="crumb">ASTRO / <b id="crumb">CENTRO DE MANDO</b></div>
+          <div class="searchwrap">
+            <label class="search"
+              ><span>⌕</span
+              ><input
+                id="globalSearch"
+                placeholder="Buscar planeta, material, receta…"
+                autocomplete="off"
+                aria-label="Buscar en el archivo"
+              /><span class="kbd">/</span></label
+            >
+            <div id="searchResults" class="search-results"></div>
+          </div>
+        </header>
+        <p hidden id="warning">
+          El navegador no permite guardar. Exporta la partida antes de cerrar.
+        </p>
+        <div class="statusbar">
+          <button id="activeGame" data-go="games"></button
+          ><span id="cacheStatus"></span>
+        </div>
+        <section id="home" class="view active">
+          <div class="hero">
+            <div class="orbit-art">
+              <div class="hero-planet" id="heroPlanet"></div>
+            </div>
+            <div class="hero-copy">
+              <div class="eyebrow">Centro de operaciones</div>
+              <h1>El universo<br />por <em>descubrir.</em></h1>
+              <p>
+                Explora mundos, identifica recursos y construye tu próxima
+                expedición. Tu archivo de campo de ASTRONEER, en un solo lugar.
+              </p>
+              <div class="actions">
+                <button class="primary" data-go="worlds">
+                  Explorar sistema solar</button
+                ><button class="secondary" data-go="craft">
+                  Abrir catálogo
+                </button>
+              </div>
+            </div>
+            <div class="coord">SYLVA</div>
+          </div>
+          <div class="metrics" id="metrics"></div>
+          <div class="sectionhead">
+            <div>
+              <div class="label">Cartografía</div>
+              <h2>Destinos de expedición</h2>
+              <p>Selecciona un mundo para abrir su ficha.</p>
+            </div>
+            <button class="textbutton" data-go="worlds">
+              Todos los mundos
+            </button>
+          </div>
+          <div class="grid" id="homePlanets"></div>
+          <div class="sectionhead">
+            <div>
+              <div class="label">Herramientas de misión</div>
+              <h2>Prepara tu siguiente paso</h2>
+            </div>
+          </div>
+          <div class="modules">
+            <button class="module" data-go="factory">
+              <span>⌘</span>
+              <h3>Diseñar una fábrica</h3>
+              <p>Conecta procesos y mide la producción por minuto.</p></button
+            ><button class="module" data-go="travel">
+              <span>✈</span>
+              <h3>Planear una ruta</h3>
+              <p>Calcula la carga y el combustible de regreso.</p></button
+            ><button class="module" data-go="games">
+              <span>◉</span>
+              <h3>Mi partida</h3>
+              <p>Registra tus bases, objetivos y descubrimientos.</p>
+            </button>
+            <button class="module" data-go="materials">
+              <span>⬡</span>
+              <h3>Enciclopedia de recursos</h3>
+              <p>Localiza minerales, gases y componentes.</p></button
+            ><button class="module" data-go="energy">
+              <span>ϟ</span>
+              <h3>Ingeniería energética</h3>
+              <p>Compara el rendimiento y dimensiona tu base.</p></button
+            ><button class="module" data-go="planner">
+              <span>☷</span>
+              <h3>Lista de fabricación</h3>
+              <p>Descompón recetas en sus recursos originales.</p>
+            </button>
+          </div>
+        </section>
+        <section id="worlds" class="view">
+          <div class="pagehead">
+            <div class="eyebrow">Archivo de campo</div>
+            <h2>Sistema solar</h2>
+            <p>
+              Ocho mundos. Recursos, atmósferas y condiciones de generación
+              energética.
+            </p>
+          </div>
+          <div id="radar">
+            <div class="label">Órbitas ilustrativas</div>
+            <button id="pause" class="pill">Pausar</button>
+            <div id="space"></div>
+          </div>
+          <div class="grid" id="worldGrid"></div>
+          <div class="panel">
+            <h3>Matriz de gases atmosféricos</h3>
+            <p class="hint">
+              PPU: rendimiento relativo del condensador. — indica ausencia; ?
+              indica valor no verificado.
+            </p>
+            <div class="tablewrap" id="gasTable"></div>
+          </div>
+        </section>
+        <section id="materials" class="view">
+          <div class="pagehead">
+            <div class="eyebrow">Archivo de campo</div>
+            <h2>Materiales</h2>
+            <p>
+              Consulta dónde encontrarlos, cómo fabricarlos y en qué recetas se
+              utilizan.
+            </p>
+          </div>
+          <div class="filters" id="materialFilters"></div>
+          <div class="resultline" id="materialCount"></div>
+          <div class="grid" id="materialGrid"></div>
+        </section>
+        <section id="craft" class="view">
+          <div class="pagehead">
+            <div class="eyebrow">Archivo de campo</div>
+            <h2>Fabricación</h2>
+            <p>
+              Recetas por estación de trabajo. Agrega elementos al planificador
+              para calcular sus dependencias.
+            </p>
+          </div>
+          <label class="field"
+            >Contenido<select id="contentType">
+              <option>Todo</option>
+              <option>Juego base</option>
+              <option>Glitchwalkers</option>
+              <option>Megatech</option>
+              <option>Evento</option>
+            </select></label
+          ><label class="field"
+            >Filtrar por nombre o ingrediente<input
+              id="recipeSearch"
+              type="search"
+          /></label>
+          <div class="filters" id="recipeFilters"></div>
+          <div class="resultline" id="recipeCount"></div>
+          <div class="grid recipe-grid" id="recipeGrid"></div>
+        </section>
+        <section id="energy" class="view">
+          <div class="pagehead">
+            <div class="eyebrow">Archivo de campo</div>
+            <h2>Ingeniería energética</h2>
+            <p>
+              Analiza la intensidad solar, el viento y la generación necesaria
+              para tus máquinas.
+            </p>
+          </div>
+          <div class="panel">
+            <h3>Comparativa planetaria</h3>
+            <p class="hint">
+              Producción solar instantánea con iluminación; el viento es una
+              clasificación, no un suministro constante.
+            </p>
+            <div class="tablewrap" id="powerTable"></div>
+          </div>
+          <div class="two">
+            <div class="panel">
+              <h3>Simulador de generación</h3>
+              <label class="field"
+                >Planeta<select id="powerPlanet"></select
+              ></label>
+              <div id="powerInputs"></div>
+            </div>
+            <div class="panel">
+              <h3>Balance de tu base</h3>
+              <div class="hint">Generación máxima simultánea</div>
+              <div class="total" id="powerTotal">0 U/s</div>
+              <div class="hint">Producción estable (sin sol ni viento)</div>
+              <div class="total" style="font-size: 28px" id="steadyTotal">
+                0 U/s
+              </div>
+              <label class="field"
+                >Consumo adicional manual (U/s)<input
+                  type="number"
+                  id="demand"
+                  value="0"
+                  min="0"
+                  max="100000"
+              /></label>
+              <div id="batteries"></div>
+              <div id="balance"></div>
+              <p class="hint">
+                Los generadores necesitan combustible. La potencia solar depende
+                de la orientación y la hora; las turbinas, del viento.
+              </p>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Consumo de maquinaria</h3>
+            <div class="tablewrap" id="consumptionTable"></div>
+          </div>
+        </section>
+        <section id="planner" class="view">
+          <div class="pagehead">
+            <div class="eyebrow">Archivo de campo</div>
+            <h2>Planificador de expedición</h2>
+            <p>
+              Calcula recursos originales y pasos intermedios. Tu selección se
+              guarda en este navegador.
+            </p>
+          </div>
+          <div id="location"></div>
+          <details class="panel">
+            <summary>Inventario disponible</summary>
+            <p class="hint">
+              Se descuenta de los ingredientes de todo el plan, incluidos los
+              intermedios. Los objetivos son unidades nuevas.
+            </p>
+            <div id="stock"></div>
+          </details>
+          <div class="two">
+            <div class="panel">
+              <h3>Objetivos de fabricación</h3>
+              <label class="field"
+                >Añadir objeto<select id="planSelect"></select></label
+              ><button class="primary" id="planAdd">+ Añadir al plan</button>
+              <div id="planItems"></div>
+            </div>
+            <div class="panel">
+              <h3>Recursos originales necesarios</h3>
+              <p class="hint">
+                Se expanden automáticamente los materiales refinados y
+                compuestos. Los gases se expresan en unidades, no en recipientes
+                completos.
+              </p>
+              <div id="planRaw"></div>
+              <div class="actions">
+                <button class="secondary" id="copyPlan">Copiar lista</button
+                ><button class="secondary" id="clearPlan">Vaciar</button>
+              </div>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Procesos intermedios</h3>
+            <div id="planSteps"></div>
+          </div>
+        </section>
+        <section class="view" id="guide"></section>
+        <section class="view" id="games"></section>
+        <section class="view" id="tools"></section>
+        <section class="view" id="factory"></section>
+        <section class="view" id="travel"></section>
+        <footer class="foot">
+          ASTRO · Guía fan gratuita de ASTRONEER. Datos e imágenes de la
+          comunidad de Astroneer Wiki. Catálogo en revisión.<br />Parte de los
+          materiales utilizados son marcas comerciales u obras protegidas de
+          System Era Softworks, Inc. Todos los derechos reservados por System
+          Era Softworks, Inc. Este material carece de aprobación y respaldo de
+          System Era Softworks, Inc.
+        </footer>
+      </main>
+    </div>
+    <dialog class="dialog" id="detail">
+      <button class="close" aria-label="Cerrar">×</button>
+      <div class="dialog-inner" id="detailContent"></div>
+    </dialog>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="datos.js"></script>
+    <script src="locales.js"></script>
+    <script src="catalogo.js"></script>
+    <script src="campanas.js"></script>
+    <script src="astro.js"></script>
+    <script src="operaciones.js"></script>
+    <script src="industria.js"></script>
+    <script src="inicio.js"></script>
+  </body>
+</html>

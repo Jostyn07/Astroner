@@ -1,0 +1,22 @@
+{
+  "name": "ASTRO · Archivo de expedición",
+  "short_name": "ASTRO",
+  "lang": "es",
+  "start_url": "./ASTRO.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#081525",
+  "theme_color": "#0b1425",
+  "icons": [
+    {
+      "src": "icon192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "icon512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ]
+}

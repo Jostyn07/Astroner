@@ -1,0 +1,15 @@
+{
+  "name": "astro-archivo",
+  "private": true,
+  "version": "2.0.0",
+  "scripts": {
+    "start": "node servidor.cjs",
+    "build": "node preparar.cjs",
+    "test": "node preparar.cjs && node verificar.cjs && node prueba.cjs",
+    "imagenes": "node descargar.cjs && node preparar.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.0",
+    "prettier": "3.10.2"
+  }
+}
