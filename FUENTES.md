@@ -4,6 +4,10 @@ Consulta de diciembre de 2026. Los nombres, costes y cantidades son datos de jue
 
 ## Catálogo
 
+La ruta al final es una secuencia recomendada para el juego base. Las fichas de [cámaras](https://astroneer.wiki.gg/wiki/Gateway_Chamber), [núcleos](https://astroneer.wiki.gg/wiki/Gateway_Engine), [Atrox](https://astroneer.wiki.gg/wiki/Atrox) y [satélite](https://astroneer.wiki.gg/wiki/Gateway_Portal) documentan los requisitos y el uso de los trípticos. Los títulos en español de la ruta son propios de ASTRO.
+
+Las rutas opcionales combinan retos de taller propuestos por ASTRO con etapas agrupadas del [registro de misiones](https://astroneer.wiki.gg/wiki/Missions). Los nombres entre comillas permiten localizar los encargos en inglés. Se consultaron también las fichas de [centrifugación](https://astroneer.wiki.gg/wiki/Soil_Centrifuge), [sondas históricas](https://astroneer.wiki.gg/wiki/Historical_Probes), [escáner](https://astroneer.wiki.gg/wiki/Probe_Scanner), [depósitos ferroviarios](https://astroneer.wiki.gg/wiki/Logistics_Depot) y [rosas fractales](https://astroneer.wiki.gg/wiki/Fractal_Rose).
+
 - [Recursos y compuestos](https://astroneer.wiki.gg/wiki/Resources) y [fundición](https://astroneer.wiki.gg/wiki/Smelting_Furnace).
 - [Mochila](https://astroneer.wiki.gg/wiki/Backpack), [impresora pequeña](https://astroneer.wiki.gg/wiki/Small_Printer), [mediana](https://astroneer.wiki.gg/wiki/Medium_Printer) y [grande](https://astroneer.wiki.gg/wiki/Large_Printer). También se consultaron las fichas individuales de objetos y módulos.
 - [Plataforma EXO](https://astroneer.wiki.gg/wiki/EXO_Request_Platform). La cabecera y la tabla de materiales discrepan. Se usa la tabla de la impresora mediana y se mantiene la advertencia en la ficha.

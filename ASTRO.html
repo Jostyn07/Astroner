@@ -22,6 +22,7 @@
         <div class="navlabel">NAVEGACIÓN</div>
         <button class="nav active" data-view="home">
           <span>◈</span>Centro de mando</button
+        ><button class="nav" data-view="missions"><span>◇</span>Misiones</button
         ><button class="nav" data-view="worlds">
           <span>◎</span>Sistema solar</button
         ><button class="nav" data-view="materials">
@@ -50,12 +51,13 @@
       <main class="main">
         <header class="top">
           <div class="crumb">ASTRO / <b id="crumb">CENTRO DE MANDO</b></div>
+          <button id="activeMission" aria-label="Misión activa"></button>
           <div class="searchwrap">
             <label class="search"
               ><span>⌕</span
               ><input
                 id="globalSearch"
-                placeholder="Buscar planeta, material, receta…"
+                placeholder="Buscar planeta, material, misión…"
                 autocomplete="off"
                 aria-label="Buscar en el archivo"
               /><span class="kbd">/</span></label
@@ -85,8 +87,8 @@
               <div class="actions">
                 <button class="primary" data-go="worlds">
                   Explorar sistema solar</button
-                ><button class="secondary" data-go="craft">
-                  Abrir catálogo
+                ><button class="secondary" data-go="missions" id="missionLink">
+                  Ruta al final
                 </button>
               </div>
             </div>
@@ -109,6 +111,7 @@
               <div class="label">Herramientas de misión</div>
               <h2>Prepara tu siguiente paso</h2>
             </div>
+            <button class="textbutton" data-go="craft">Abrir catálogo</button>
           </div>
           <div class="modules">
             <button class="module" data-go="factory">
@@ -139,6 +142,7 @@
             </button>
           </div>
         </section>
+        <section id="missions" class="view"></section>
         <section id="worlds" class="view">
           <div class="pagehead">
             <div class="eyebrow">Archivo de campo</div>
@@ -327,6 +331,8 @@
     <script src="campanas.js"></script>
     <script src="astro.js"></script>
     <script src="operaciones.js"></script>
+    <script src="rutas.js"></script>
+    <script src="misiones.js"></script>
     <script src="industria.js"></script>
     <script src="inicio.js"></script>
   </body>

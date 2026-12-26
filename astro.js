@@ -79,6 +79,7 @@ function pcard(p, i) {
 const labels = {
   ...{
     guide: "GUÍA DE CAMPO",
+    missions: "MISIONES",
     games: "PARTIDAS",
     tools: "CALCULADORAS",
     factory: "INDUSTRIA",
@@ -138,7 +139,7 @@ function renderMaterials() {
   $("#materialGrid").innerHTML = ms
     .map(
       (m) =>
-        `<button class="resource" style="--pc:${m.col}" data-detail="material" data-name="${esc(m.n)}"><span class="tag">${m.c}</span>${av(m.n)}<h3>${esc(m.n)}</h3><div class="en">${esc(m.en)}</div><div class="loc">${esc(m.loc.join(" · ") || m.desc)}</div></button>`,
+        `<button class="resource" style="--pc:${m.col}" data-detail="material" data-name="${esc(m.n)}"><span class="tag">${m.c}</span>${av(m.n)}<h3>${esc(m.n)}</h3><div class="en">${esc(m.en)}</div><div class="loc">${esc(m.loc.includes("Todos") ? "Todos los planetas" : m.loc.join(" · ") || m.desc)}</div></button>`,
     )
     .join("");
   hydrate($("#materialGrid"));
@@ -538,11 +539,19 @@ $("#globalSearch").addEventListener("input", (e) => {
           .filter(([x]) => norm(x.n + " " + (x.en || "")).includes(q))
           .slice(0, 12)
       : [];
+  const found = q ? missionSearch(q).slice(0, 5) : [];
   $("#searchResults").innerHTML =
     matches
+      .slice(0, 12 - found.length)
       .map(
         ([x, t, l]) =>
           `<button data-detail="${t}" data-name="${esc(x.n)}"><span>${esc(x.n)}</span><small>${esc(l)}</small></button>`,
+      )
+      .concat(
+        found.map(
+          (m) =>
+            `<button data-mission="${m.id}"><span>${esc(m.title)}</span><small>Misión · ${m.track}</small></button>`,
+        ),
       )
       .join("") || '<div class="empty">Sin resultados</div>';
   $("#searchResults").classList.toggle("open", !!q);

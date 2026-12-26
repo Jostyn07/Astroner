@@ -141,7 +141,7 @@ function guide() {
       "Guía de campo",
       "Selección de misiones iniciales, especies, eventos y expansiones.",
     ) +
-    '<h3>Ruta inicial</h3><div class="tiles">' +
+    '<button class="secondary" data-go="missions">Misiones hasta los créditos →</button><h3 style="margin-top:24px">Misiones del registro</h3><div class="tiles">' +
     missions
       .map(
         ([n, o, r], i) =>
@@ -152,7 +152,7 @@ function guide() {
     fauna
       .map(
         ([n, a, f], i) =>
-          `<div class="panel"><div class="label">${worldNames[i]}</div><h3>${n}</h3><p>${a}</p><p class="hint">Semilla mutante favorita · ${f}</p>${check(n, "Descubierto")}</div>`,
+          `<div class="panel"><div class="label">${worldNames[i]}</div><h3>${n}</h3><p>${a}</p><p class="hint">Semilla mutante favorita · ${f}</p>${check(n, "Descubierto")}<button class="chiplink" data-mission="xeno-${n}">Cómo encontrar a ${n} →</button></div>`,
       )
       .join("") +
     '</div><h3>Notas de campo</h3><div class="tiles">' +
@@ -416,7 +416,8 @@ function travel() {
     ) +
     `<div class="two"><div class="panel">${field("Destino", "dest", opts(worldNames, game.target))}
  <div class="row">${av(p.n, "planet")}<b>${p.t}</b>${p.d}</div><p>${terrain[worldNames.indexOf(p.n)]}</p><p class="result">${next ? "Siguiente hito · " + next : "Exploración registrada al 100 %"}</p>
- <p>${p.core ? "Cámara · " + p.gate + " U/s durante 30 s. Lleva " + p.core + " al núcleo y reserva otra unidad para el satélite." : "Acceso especial de Glitchwalkers. El cálculo de transporte estándar no se aplica."}</p><h3>Equipo para una base</h3>
+ <p>${p.core ? `Cámara · ${p.gate} U/s durante 30 s. Lleva ${coreCargo(p)} al núcleo para obtener dos trípticos. Guarda uno para el satélite.` : "Acceso especial de Glitchwalkers. El cálculo de transporte estándar no se aplica."}</p>
+ ${p.core ? `<button class="chiplink" data-mission="${p.n}">Misión de ${p.n} →</button>` : ""}<h3>Equipo para una base</h3>
  ${choices.map((k) => `<label class="tick"><input type="checkbox" data-kit="${k}" ${w.checked[k] ? "checked" : ""}>${k}</label>`).join("")}</div>
  <div class="panel"><h3>Recogida en ${p.n}</h3>${minerals.map((n) => `<label class="row">${n}<input type="number" min="0" data-cargo="${n}" value="${w.cargo[n] || 0}"></label>`).join("")}
  ${numeric("Espacios pequeños libres por viaje", "seats", 8)}<p class="result" id="transport"></p><p class="hint">Viajes de ida y vuelta entre dos planetas, con cuatro encendidos por viaje. Introduce la capacidad útil después de reservar el equipo. Los gases se cuentan por recipientes.</p>

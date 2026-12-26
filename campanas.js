@@ -93,6 +93,7 @@ function validGame(g) {
       (x, k) => number(x) && Number.isInteger(x) && Object.hasOwn(R, k),
     ) &&
     dict(g.done, flag) &&
+    (g.follow === undefined || str(g.follow)) &&
     dict(g.power, (x) => number(x) || worldNames.includes(x)) &&
     list(g.log, str) &&
     list(g.routes, str) &&

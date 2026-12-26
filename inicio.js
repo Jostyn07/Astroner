@@ -1,6 +1,14 @@
 ﻿function renderSection(v) {
-  const views = { games, tools: toolsPage, guide, factory, travel };
+  const views = {
+    games,
+    tools: toolsPage,
+    guide,
+    factory,
+    travel,
+    missions: showMissions,
+  };
   if (Object.hasOwn(views, v)) views[v]();
+  if (v === "home") updateMissionLink();
   if (v === "planner") {
     $("#location").innerHTML = field(
       "Inventario de " + esc(game.name),
@@ -9,6 +17,7 @@
     );
     $("#where").onchange = changeWorld;
   }
+  updateActiveMission();
   $("#activeGame").textContent = game.name + " · " + game.world;
   document.documentElement.style.setProperty("--world", P[game.world].col);
 }

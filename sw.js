@@ -1,4 +1,4 @@
-const version='astro-v2-c3494cd279a8',files=[
+const version='astro-v2-768b4e0dd6df',files=[
   "ASTRO.html",
   "astro.css",
   "astro.webmanifest",
@@ -11,6 +11,8 @@ const version='astro-v2-c3494cd279a8',files=[
   "locales.js",
   "astro.js",
   "operaciones.js",
+  "rutas.js",
+  "misiones.js",
   "industria.js",
   "inicio.js",
   "imagenes/Aeoluz.png",

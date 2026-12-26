@@ -39,6 +39,8 @@ async function prepare() {
     "locales.js",
     "astro.js",
     "operaciones.js",
+    "rutas.js",
+    "misiones.js",
     "industria.js",
     "inicio.js",
     ...images,
