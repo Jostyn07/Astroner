@@ -1,6 +1,6 @@
 # ASTRO · Archivo de expedición
 
-Abre **ASTRO.html** con todos los archivos de la aplicación en la misma carpeta. Para la versión instalable usa Node.js y ejecuta `npm start`. Visita [ASTRO local](http://127.0.0.1:4173/ASTRO.html) en Chrome o Edge, espera el indicador «Disponible sin conexión» y usa la opción de instalación del navegador.
+Abre **index.html** con todos los archivos de la aplicación en la misma carpeta. Para la versión instalable usa Node.js y ejecuta `npm start`. Visita [ASTRO local](http://127.0.0.1:4173/index.html) en Chrome o Edge, espera el indicador «Disponible sin conexión» y usa la opción de instalación del navegador.
 
 ## Tus datos
 

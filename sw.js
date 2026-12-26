@@ -1,5 +1,5 @@
 const version='astro-v2-768b4e0dd6df',files=[
-  "ASTRO.html",
+  "index.html",
   "astro.css",
   "astro.webmanifest",
   "icon.svg",
@@ -175,6 +175,6 @@ self.addEventListener('activate',e=>e.waitUntil((async()=>{
 self.addEventListener('fetch',e=>{
  const u=new URL(e.request.url)
  if(e.request.method!=='GET'||!u.href.startsWith(self.registration.scope))return
- const key=u.href.slice(self.registration.scope.length).split(/[?#]/)[0]||'ASTRO.html'
- if(files.includes(key)||key==='index.html')e.respondWith(caches.open(version).then(c=>c.match(key==='index.html'?'ASTRO.html':key)).then(r=>r||fetch(e.request)))
+ const key=u.href.slice(self.registration.scope.length).split(/[?#]/)[0]||'index.html'
+ if(files.includes(key)||key==='index.html')e.respondWith(caches.open(version).then(c=>c.match(key==='index.html'?'index.html':key)).then(r=>r||fetch(e.request)))
 })

@@ -18,7 +18,7 @@
     p.on("response", (r) => {
       if (r.status() >= 400) console.log(r.status(), r.url());
     });
-    await p.goto("http://127.0.0.1:" + server.address().port + "/ASTRO.html");
+    await p.goto("http://127.0.0.1:" + server.address().port + "/index.html");
     const open = async (id) => {
       await p.click('[data-view="' + id + '"]');
       await p.waitForSelector("#" + id + ".active");

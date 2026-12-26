@@ -2,7 +2,7 @@
   "name": "ASTRO · Archivo de expedición",
   "short_name": "ASTRO",
   "lang": "es",
-  "start_url": "./ASTRO.html",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#081525",

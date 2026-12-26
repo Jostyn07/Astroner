@@ -9,7 +9,7 @@ const types = {
   webmanifest: "application/manifest+json",
 };
 const server = http.createServer((req, res) => {
-  const name = req.url.slice(1).split("?")[0] || "ASTRO.html";
+  const name = req.url.slice(1).split("?")[0] || "index.html";
   const mime = types[name.split(".").pop()];
   if (
     !mime ||
@@ -25,6 +25,6 @@ const server = http.createServer((req, res) => {
 });
 if (require.main === module)
   server.listen(4173, "127.0.0.1", () =>
-    console.log("http://127.0.0.1:4173/ASTRO.html"),
+    console.log("http://127.0.0.1:4173/index.html"),
   );
 module.exports = server;

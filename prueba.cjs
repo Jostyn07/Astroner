@@ -6,7 +6,7 @@
     p.on("pageerror", (e) => console.log(e.message));
     await p.route("https://**", (r) => r.abort());
     await p.goto(
-      require("url").pathToFileURL(process.cwd() + "/ASTRO.html").href +
+      require("url").pathToFileURL(process.cwd() + "/index.html").href +
         "#worlds",
     );
     await p.click("#pause", { timeout: 3000 });
