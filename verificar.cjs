@@ -334,7 +334,7 @@
           }
         }
       }
-      if (keys.size !== 90) throw Error("Faltan objetivos");
+      if (keys.size !== 123) throw Error("Faltan objetivos");
       const steps = tracks
         .flatMap((t) => t.stages)
         .flatMap((m) => (m.steps || []).map(([key]) => key));
@@ -351,7 +351,7 @@
     });
     assert.deepEqual(
       tracks.map(([, ids]) => ids.length),
-      [7, 9, 3, 6],
+      [16, 7, 9, 3, 6],
     );
     await p.setViewportSize({ width: 320, height: 850 });
     for (const id of ["base", "vuelo", "industria", ...worlds, "satelite"]) {

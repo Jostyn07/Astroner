@@ -1,4 +1,4 @@
-const version='astro-v2-768b4e0dd6df',files=[
+const version='astro-v2-e761839bd310',files=[
   "index.html",
   "astro.css",
   "astro.webmanifest",
@@ -133,11 +133,11 @@ const version='astro-v2-768b4e0dd6df',files=[
   "imagenes/Power_Sensor.png",
   "imagenes/Power_Switch.png",
   "imagenes/Proximity_Repeater.png",
+  "imagenes/RTG.png",
   "imagenes/Rail_Junction_Bundle.png",
   "imagenes/Rail_Post_Bundle.png",
   "imagenes/Research_Chamber.png",
   "imagenes/Rover_Seat.png",
-  "imagenes/RTG.png",
   "imagenes/Small_Canister.png",
   "imagenes/Small_Generator.png",
   "imagenes/Small_Printer.png",

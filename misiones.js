@@ -253,6 +253,11 @@ function mmLanes({ stages, end, title }) {
       ["Núcleos", stages.filter((m) => m.world)],
       ["Final", [end]],
     ];
+  if (stages[0].chapter)
+    return [...new Set(stages.map((m) => m.chapter))].map((name) => [
+      name,
+      stages.filter((m) => m.chapter === name),
+    ]);
   if (stages.length > 7)
     return [
       ["Inicio", stages.slice(0, 1)],

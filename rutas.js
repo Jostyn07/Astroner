@@ -571,7 +571,375 @@ const awakeningMissions = [
   },
 ];
 
+// Campaña narrativa propia de ASTRO. Cada misión indica su capítulo en el mapa.
+const echoMissions = [
+  {
+    id: "eco-aterrizaje",
+    chapter: "Capítulo 1 · Sobrevivir",
+    title: "Aterrizaje forzoso",
+    art: "Impresora mediana",
+    destination: "Sylva",
+    intro:
+      "EXO Dynamics perdió contacto con la expedición anterior. Su última señal dice: «No activen los núcleos sin estar listos». Tú eres el reemplazo.",
+    steps: [
+      [
+        "eco:taller",
+        "Monta el taller",
+        "Instala una fuente de energía, el horno de fundición y la impresora mediana.",
+      ],
+      [
+        "eco:conectores",
+        "No te alejes de los conectores",
+        "Reto: permanece dentro de la red de oxígeno hasta terminar el taller.",
+      ],
+    ],
+    recipes: [
+      "Impresora mediana",
+      "Horno de fundición",
+      "Conectores de oxígeno",
+    ],
+  },
+  {
+    id: "eco-refugio",
+    chapter: "Capítulo 1 · Sobrevivir",
+    title: "Zona segura",
+    art: "Refugio portátil",
+    destination: "Sylva",
+    intro:
+      "Si la base principal falla, necesitas otro lugar donde respirar. La expedición anterior no lo tuvo.",
+    steps: [
+      [
+        "eco:refugio",
+        "Construye un segundo refugio",
+        "Elige un punto lejos de la base y márcalo con una baliza.",
+      ],
+      [
+        "eco:autonomia",
+        "Dale oxígeno y energía propios",
+        "Reto: no lo conectes a la red de la base principal.",
+      ],
+    ],
+    recipes: ["Refugio portátil", "Oxigenador", "Baliza"],
+  },
+  {
+    id: "eco-abajo",
+    chapter: "Capítulo 1 · Sobrevivir",
+    title: "Lo que hay abajo",
+    art: "Luz de trabajo",
+    destination: "Sylva",
+    intro: "Alguien bajó antes que tú. Averigua hasta dónde llegó.",
+    steps: [
+      [
+        "eco:campamentos",
+        "Deja un campamento en cada capa",
+        "Coloca luz y una reserva de oxígeno antes de seguir bajando.",
+      ],
+      [
+        "eco:nucleo-sylva",
+        "Llega al núcleo de Sylva",
+        "Basta con encontrarlo. No hace falta activarlo todavía.",
+      ],
+    ],
+    recipes: ["Luz de trabajo", "Conectores de oxígeno", "Tanque de oxígeno"],
+  },
+  {
+    id: "eco-apoyo",
+    chapter: "Capítulo 2 · La ruta perdida",
+    title: "Punto de apoyo",
+    art: "Desolo",
+    destination: "Desolo",
+    intro:
+      "Bitácora, día 14: «Desolo parecía vacío. Dejé las luces encendidas por si alguien venía detrás. Si lees esto, sigue mi ruta».",
+    steps: [
+      [
+        "eco:base-desolo",
+        "Monta una base mínima en Desolo",
+        "Necesitas energía, oxígeno y una impresora.",
+      ],
+      [
+        "eco:sin-regreso",
+        "Termínala sin volver a Sylva",
+        "Reto: usa solo lo que trajiste y lo que encuentres en la luna.",
+      ],
+      [
+        "eco:nombre",
+        "Ponle nombre a tu cuartel",
+        "Premio: regístrala como base en Partidas.",
+      ],
+    ],
+    recipes: ["Impresora pequeña", "Oxigenador", "Panel solar pequeño"],
+  },
+  {
+    id: "eco-luces",
+    chapter: "Capítulo 2 · La ruta perdida",
+    title: "Las luces del camino",
+    art: "Baliza",
+    destination: "Desolo",
+    intro: "Reconstruye el camino iluminado que dejó la expedición anterior.",
+    steps: [
+      [
+        "eco:balizas",
+        "Coloca 5 balizas",
+        "Sal de la base y deja cada una más lejos que la anterior.",
+      ],
+      [
+        "eco:campamento",
+        "Acampa en la última baliza",
+        "Construye un pequeño campamento con oxígeno. Premio: anula un evento malo del dado.",
+      ],
+    ],
+    recipes: ["Baliza", "Refugio portátil"],
+  },
+  {
+    id: "eco-rally",
+    chapter: "Capítulo 2 · La ruta perdida",
+    title: "El Rally",
+    art: "Rover mediano",
+    destination: "Desolo",
+    intro: "Una vuelta completa a la luna, sin atajos.",
+    steps: [
+      [
+        "eco:vuelta",
+        "Da la vuelta a Desolo en rover",
+        "Sal de la base y regresa a ella. Reto: si te vuelcas, reinicia desde la última baliza.",
+      ],
+      [
+        "eco:decorar",
+        "Decora tu vehículo oficial",
+        "Premio: el rover ganador se queda contigo toda la campaña.",
+      ],
+    ],
+    recipes: ["Rover mediano", "Buggy", "Tractor"],
+  },
+  {
+    id: "eco-wolframita",
+    chapter: "Capítulo 2 · La ruta perdida",
+    title: "Lo que él encontró",
+    art: "Wolframita",
+    destination: "Desolo",
+    intro: "Las marcas de la cueva muestran que buscaba algo más que mineral.",
+    steps: [
+      [
+        "eco:bajada",
+        "Llena una carga de wolframita",
+        "Búscala en las cuevas de Desolo. Reto: tienes una sola bajada.",
+      ],
+      [
+        "eco:carga",
+        "Vuelve con la carga a la base",
+        "Si mueres en el camino, la carga cuenta como perdida.",
+      ],
+    ],
+    recipes: ["Almacenamiento mediano", "Tungsteno"],
+  },
+  {
+    id: "eco-usagi",
+    chapter: "Capítulo 2 · La ruta perdida",
+    title: "Misión secreta",
+    art: "Desolo",
+    destination: "Desolo",
+    intro: "Algo pequeño se mueve entre los cráteres.",
+    steps: [
+      [
+        "eco:usagi",
+        "Encuentra a Usagi",
+        "Sigue sus pasos en la ruta Xenobiología para preparar el terrario.",
+      ],
+      [
+        "eco:usagi-cuartel",
+        "Llévalo a tu cuartel de Desolo",
+        "Dale un lugar visible dentro de la base.",
+      ],
+    ],
+  },
+  {
+    id: "eco-senal",
+    chapter: "Capítulo 2 · La ruta perdida",
+    title: "La última señal",
+    art: "Zinc",
+    destination: "Desolo",
+    related: ["eco-wolframita"],
+    intro:
+      "Bitácora, día 19: «El núcleo respondió. No era una máquina dormida, estaba esperando. Me voy a Calidor».",
+    steps: [
+      [
+        "eco:entrada",
+        "Deja una baliza en la entrada",
+        "Colócala antes de bajar, como hizo él.",
+      ],
+      [
+        "eco:nucleo-desolo",
+        "Activa el núcleo de Desolo",
+        "Activa antes una cámara de superficie y baja con 2 unidades de zinc. Marca también el avance en Ruta al final.",
+      ],
+    ],
+    recipes: ["Zinc", "Taladro de terreno 3", "Baliza"],
+  },
+  {
+    id: "eco-desierto",
+    chapter: "Capítulo 2 · La ruta perdida",
+    title: "Rey del desierto",
+    art: "Calidor",
+    destination: "Calidor",
+    intro: "En Calidor, el rastro termina junto a una mina que nadie apagó.",
+    steps: [
+      [
+        "eco:mina",
+        "Construye una mina automatizada",
+        "Combina un extractor automático, energía y brazos automáticos.",
+      ],
+      [
+        "eco:sin-manos",
+        "Llena un almacenamiento sin tocarlo",
+        "Reto: si mueves un recurso a mano, vacíalo y empieza de nuevo.",
+      ],
+    ],
+    recipes: [
+      "Extractor automático",
+      "Brazo automático",
+      "Panel solar mediano",
+      "Almacenamiento mediano",
+    ],
+  },
+  {
+    id: "eco-suministro",
+    chapter: "Capítulo 3 · La corporación",
+    title: "Cadena de suministro",
+    art: "Carburo de tungsteno",
+    destination: "Vesania",
+    intro:
+      "EXO Dynamics vuelve a responder. No pregunta por la expedición, solo pide resultados.",
+    steps: [
+      [
+        "eco:dos-mundos",
+        "Reúne materiales de dos planetas",
+        "Elige una aleación o compuesto avanzado que los necesite.",
+      ],
+      [
+        "eco:aleacion",
+        "Fabrica la aleación",
+        "Prodúcela en el laboratorio químico y guarda una muestra.",
+      ],
+    ],
+    recipes: [
+      "Carburo de tungsteno",
+      "Aleación de aluminio",
+      "Laboratorio químico",
+    ],
+  },
+  {
+    id: "eco-rescate",
+    chapter: "Capítulo 3 · La corporación",
+    title: "Rescate",
+    art: "Buggy",
+    destination: "Novus",
+    intro: "Un simulacro para el día en que el perdido seas tú.",
+    steps: [
+      [
+        "eco:abandono",
+        "Deja un rover en una cueva profunda",
+        "Vuelve a la base sin él.",
+      ],
+      [
+        "eco:recuperar",
+        "Recupéralo",
+        "Regresa por el rover y llévalo entero a la superficie.",
+      ],
+    ],
+    recipes: ["Cabrestante", "Buggy", "Baliza"],
+  },
+  {
+    id: "eco-zoologico",
+    chapter: "Capítulo 3 · La corporación",
+    title: "El zoológico",
+    art: "Vesania",
+    destination: "Vesania",
+    intro: "No todo lo que vive aquí figura en los informes de EXO Dynamics.",
+    steps: [
+      [
+        "eco:adoptar",
+        "Adopta otro galastrópodo",
+        "Consulta a Princess o Rogal en la ruta Xenobiología.",
+      ],
+      [
+        "eco:habitat",
+        "Constrúyele un hábitat digno",
+        "Decora un espacio propio con plantas y luz.",
+      ],
+    ],
+    recipes: ["Luz de trabajo", "Recipiente pequeño"],
+  },
+  {
+    id: "eco-invierno",
+    chapter: "Capítulo 4 · El silencio",
+    title: "Invierno",
+    art: "Glacio",
+    destination: "Glacio",
+    intro: "Bitácora, sin fecha: «Aquí ya no se oye a nadie».",
+    steps: [
+      [
+        "eco:base-glacio",
+        "Construye una base autosuficiente",
+        "Asegura energía, oxígeno, impresora y horno en Glacio.",
+      ],
+      [
+        "eco:sin-nave",
+        "No vuelvas a la nave",
+        "Reto: descarga todo al llegar y no la uses hasta terminar la base.",
+      ],
+    ],
+    recipes: ["Turbina eólica mediana", "Oxigenador", "Horno de fundición"],
+  },
+  {
+    id: "eco-hostil",
+    chapter: "Capítulo 4 · El silencio",
+    title: "Planeta hostil",
+    art: "Atrox",
+    destination: "Atrox",
+    intro: "La expedición anterior llegó hasta aquí. Tú tienes que volver.",
+    steps: [
+      [
+        "eco:gas",
+        "Consigue un gas en Atrox",
+        "Lleva un condensador atmosférico, energía y un recipiente de gases.",
+      ],
+      [
+        "eco:salir",
+        "Sal con vida",
+        "Reto: tienes un solo intento por expedición.",
+      ],
+    ],
+    recipes: [
+      "Condensador atmosférico",
+      "Recipiente mediano de gases",
+      "Tanque de oxígeno",
+    ],
+  },
+  {
+    id: "eco-final",
+    chapter: "Capítulo 4 · El silencio",
+    title: "El último eco",
+    art: "Escáner de sondas",
+    related: ["eco-senal", "eco-hostil"],
+    intro:
+      "Última señal: «Si estás escuchando esto, ya estás listo». Descubre qué encontró la expedición anterior.",
+    steps: [
+      [
+        "eco:nucleos",
+        "Activa los siete núcleos",
+        "Sigue los requisitos de cada mundo en Ruta al final.",
+      ],
+      [
+        "eco:descubrir",
+        "Llega al satélite y descubre la verdad",
+        "Instala los trípticos e interactúa con la piedra extraña central.",
+      ],
+    ],
+  },
+];
+
 const extraRoutes = [
+  { title: "El último eco", stages: echoMissions },
   { title: "Base y viajes", stages: workshopMissions },
   { title: "Xenobiología", stages: biologyMissions },
   { title: "Ferrocarril", stages: railwayMissions },
